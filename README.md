@@ -126,6 +126,8 @@ npm run db:migrate
 
 Deploy the repository root. The root `vercel.json` builds the nested Next app in `apps/web`.
 
+If your Vercel project is already configured with `apps/web` as the root directory, keep that setting and use `npm run build:web` or `npm run build`; both scripts exist in the web workspace.
+
 Suggested Vercel settings:
 
 - Framework preset: Next.js
