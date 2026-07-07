@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@source "../components/**/*.{ts,tsx}";
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
+
+:root {
+  color-scheme: dark;
+  --background: #120d0a;
+  --foreground: #fff6df;
+  --sand: #f6c56f;
+  --dune: #8a542b;
+  --oasis: #46d3c8;
+  --brass: #c28b3f;
+  --copper: #b85f3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(246, 197, 111, 0.2), transparent 28rem),
+    radial-gradient(circle at 80% 5%, rgba(70, 211, 200, 0.14), transparent 24rem),
+    linear-gradient(180deg, #140c11 0%, #1f120b 45%, #120d0a 100%);
+  color: var(--foreground);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgba(246, 197, 111, 0.34);
+  color: #fff8e8;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(18, 13, 10, 0.58);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(24px);
+}
+
+.dune-line {
+  background:
+    linear-gradient(90deg, transparent, rgba(246, 197, 111, 0.54), transparent),
+    linear-gradient(90deg, rgba(70, 211, 200, 0.1), transparent 35%, rgba(194, 139, 63, 0.16));
+}
+
+.heat-haze {
+  position: relative;
+  overflow: hidden;
+}
+
+.heat-haze::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(70, 211, 200, 0.08), transparent);
+  filter: blur(10px);
+  transform: skewY(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

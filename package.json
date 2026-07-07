@@ -1,0 +1,45 @@
+{
+  "name": "groundhog-day",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Governed adversarial self-correction runtime for fragile browser workflows.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "npm@11.13.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @groundhog/web",
+    "dev:web": "npm run dev -w @groundhog/web",
+    "dev:worker": "npm run dev -w @groundhog/worker",
+    "build": "npm run build -w @groundhog/core && npm run build -w @groundhog/agents && npm run build -w @groundhog/ui && npm run build -w @groundhog/web && npm run build -w @groundhog/worker",
+    "build:web": "npm run build -w @groundhog/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:unit": "vitest run packages/core/tests packages/agents/tests",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "db:setup": "docker compose -f infra/docker-compose.yml up -d postgres",
+    "db:migrate": "node scripts/print-migrations.mjs",
+    "seed": "tsx scripts/seed-demo.ts",
+    "benchmark": "tsx scripts/run-benchmark.ts",
+    "worker:replay": "npm run replay -w @groundhog/worker",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.6.0",
+    "@playwright/test": "1.61.1",
+    "@types/node": "24.10.2",
+    "@types/three": "0.185.0",
+    "eslint": "10.6.0",
+    "prettier": "3.7.4",
+    "tsup": "8.5.1",
+    "tsx": "4.23.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.63.0",
+    "vitest": "4.1.10"
+  }
+}

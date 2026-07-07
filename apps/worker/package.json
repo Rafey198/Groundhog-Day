@@ -1,0 +1,19 @@
+{
+  "name": "@groundhog/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "replay": "tsx src/replay-runner.ts",
+    "build": "tsup src/index.ts src/replay-runner.ts --format esm --dts --clean",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@groundhog/agents": "0.1.0",
+    "@groundhog/core": "0.1.0",
+    "inngest": "4.11.0",
+    "playwright": "1.61.1",
+    "zod": "4.4.3"
+  }
+}

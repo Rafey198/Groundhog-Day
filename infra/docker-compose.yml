@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: groundhog-day-postgres
+    environment:
+      POSTGRES_USER: groundhog
+      POSTGRES_PASSWORD: groundhog
+      POSTGRES_DB: groundhog_day
+    ports:
+      - "5432:5432"
+    volumes:
+      - groundhog-postgres:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U groundhog -d groundhog_day"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  groundhog-postgres:
