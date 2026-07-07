@@ -7,6 +7,28 @@ import { getDashboardStats } from "../lib/data";
 
 export default function LandingPage() {
   const stats = getDashboardStats();
+  const repairLoop = [
+    {
+      title: "Worker fails with evidence",
+      body: "No success claim without validator proof.",
+      Icon: ShieldCheck
+    },
+    {
+      title: "Auditor localizes root cause",
+      body: "Strict taxonomy, typed rule patch, visible provenance.",
+      Icon: Sparkles
+    },
+    {
+      title: "Replay validates learning",
+      body: "Rules activate only after sandbox or trace-slice replay.",
+      Icon: Workflow
+    },
+    {
+      title: "Retry from checkpoint",
+      body: "The same failure becomes less likely next run.",
+      Icon: CheckCircle2
+    }
+  ];
 
   return (
     <div className="space-y-14">
@@ -37,17 +59,11 @@ export default function LandingPage() {
         <Card className="heat-haze relative overflow-hidden p-6">
           <div className="absolute right-6 top-6 h-20 w-20 rounded-full bg-cyan-200/10 blur-2xl" />
           <div className="space-y-5">
-            {[
-              ["Worker fails with evidence", "No success claim without validator proof.", ShieldCheck],
-              ["Auditor localizes root cause", "Strict taxonomy, typed rule patch, visible provenance.", Sparkles],
-              ["Replay validates learning", "Rules activate only after sandbox or trace-slice replay.", Workflow],
-              ["Retry from checkpoint", "The same failure becomes less likely next run.", CheckCircle2]
-            ].map(([title, body, Icon], index) => {
-              const IconComponent = Icon as typeof ShieldCheck;
+            {repairLoop.map(({ title, body, Icon }, index) => {
               return (
-                <div key={String(title)} className="flex gap-4 rounded-lg border border-white/10 bg-white/[0.04] p-4">
+                <div key={title} className="flex gap-4 rounded-lg border border-white/10 bg-white/[0.04] p-4">
                   <div className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-amber-200/10 text-amber-100">
-                    <IconComponent className="h-5 w-5" />
+                    <Icon className="h-5 w-5" />
                   </div>
                   <div>
                     <div className="font-medium text-stone-50">

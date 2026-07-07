@@ -22,7 +22,8 @@ export async function runSelfCorrectionDemo(
   scenarioId: DemoScenario["id"] = "price-header-alias",
   provider: StructuredAIProvider = createProviderFromEnv()
 ): Promise<SelfCorrectionDemoResult> {
-  const scenario = demoScenarios.find((candidate) => candidate.id === scenarioId) ?? demoScenarios[0];
+  const scenario =
+    demoScenarios.find((candidate) => candidate.id === scenarioId) ?? demoScenarios[0]!;
   const plan = await createWorkerPlan(provider, {
     scenario,
     rules: [],

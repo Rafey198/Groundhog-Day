@@ -7,8 +7,12 @@ export const inngest = new Inngest({
 });
 
 export const demoRepairFunction = inngest.createFunction(
-  { id: "demo-repair", name: "Run governed demo repair", retries: 2 },
-  { event: "groundhog/demo.triggered" },
+  {
+    id: "demo-repair",
+    name: "Run governed demo repair",
+    retries: 2,
+    triggers: [{ event: "groundhog/demo.triggered" }]
+  },
   async ({ event, step }) => {
     const data = event.data as { scenarioId?: "price-header-alias" | "selector-label-drift" | "modal-loop-guard" };
     const result = await step.run("worker-auditor-replay-loop", () =>
@@ -24,8 +28,12 @@ export const demoRepairFunction = inngest.createFunction(
 );
 
 export const cronSeededDemoFunction = inngest.createFunction(
-  { id: "cron-seeded-demo", name: "Schedule seeded demo trace", retries: 1 },
-  { cron: "*/30 * * * *" },
+  {
+    id: "cron-seeded-demo",
+    name: "Schedule seeded demo trace",
+    retries: 1,
+    triggers: [{ cron: "*/30 * * * *" }]
+  },
   async ({ step }) => {
     const result = await step.run("generate-seeded-price-repair", () =>
       runSelfCorrectionDemo("price-header-alias")

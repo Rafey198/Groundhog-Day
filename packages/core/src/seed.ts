@@ -261,7 +261,7 @@ const priceDiagnosis: AuditorDiagnosis = {
     "Header set changed from Product, Price, Stock to Product, Current Price, Stock.",
     "The validator blocked final success because extracted price was undefined for every row."
   ],
-  proposedRule: seededRules[0],
+  proposedRule: seededRules[0]!,
   confidence: 0.91
 };
 
@@ -438,7 +438,7 @@ export const seededRuns: WorkflowRun[] = [
       }
     ],
     auditorDiagnosis: priceDiagnosis,
-    replayOutcome: seededReplayOutcomes[0]
+    replayOutcome: seededReplayOutcomes[0]!
   },
   {
     id: "run-export-004",
@@ -496,7 +496,7 @@ export const seededRuns: WorkflowRun[] = [
     ],
     screenshots: [],
     domSnapshots: [],
-    replayOutcome: seededReplayOutcomes[1]
+    replayOutcome: seededReplayOutcomes[1]!
   },
   {
     id: "run-modal-012",
@@ -544,7 +544,7 @@ export const seededRuns: WorkflowRun[] = [
     ],
     screenshots: [],
     domSnapshots: [],
-    replayOutcome: seededReplayOutcomes[2]
+    replayOutcome: seededReplayOutcomes[2]!
   }
 ];
 

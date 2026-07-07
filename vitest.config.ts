@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   test: {
@@ -14,9 +15,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@groundhog/core": new URL("./packages/core/src/index.ts", import.meta.url).pathname,
-      "@groundhog/agents": new URL("./packages/agents/src/index.ts", import.meta.url).pathname,
-      "@groundhog/ui": new URL("./packages/ui/src/index.ts", import.meta.url).pathname
+      "@groundhog/core": fileURLToPath(new URL("./packages/core/src/index.ts", import.meta.url)),
+      "@groundhog/agents": fileURLToPath(new URL("./packages/agents/src/index.ts", import.meta.url)),
+      "@groundhog/ui": fileURLToPath(new URL("./packages/ui/src/index.ts", import.meta.url))
     }
   }
 });

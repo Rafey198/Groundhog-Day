@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { z } from "zod";
+import type { z } from "zod";
 
 export type StructuredProviderRequest<T> = {
   model: string;

@@ -10,9 +10,14 @@ function useLowPowerMode() {
   const [lowPower, setLowPower] = useState(false);
 
   useEffect(() => {
+    const forceWebGL = new URLSearchParams(window.location.search).has("forceWebGL");
+    if (forceWebGL) {
+      setLowPower(false);
+      return;
+    }
+
     const cores = navigator.hardwareConcurrency ?? 8;
-    const smallScreen = window.matchMedia("(max-width: 760px)").matches;
-    setLowPower(cores <= 4 || smallScreen);
+    setLowPower(cores <= 4);
   }, []);
 
   return lowPower;
@@ -188,7 +193,7 @@ export function DesertBackdrop() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 opacity-90">
-      <Canvas dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }} performance={{ min: 0.5 }}>
+      <Canvas dpr={[1, 1.5]} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} performance={{ min: 0.5 }}>
         <Scene />
       </Canvas>
       <div className="absolute inset-0 bg-gradient-to-b from-stone-950/20 via-stone-950/30 to-stone-950/86" />

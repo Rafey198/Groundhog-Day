@@ -10,6 +10,9 @@
     "apps/*",
     "packages/*"
   ],
+  "overrides": {
+    "esbuild": "0.28.1"
+  },
   "scripts": {
     "dev": "npm run dev -w @groundhog/web",
     "dev:web": "npm run dev -w @groundhog/web",
@@ -30,7 +33,7 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@eslint/js": "10.6.0",
+    "@eslint/js": "10.0.1",
     "@playwright/test": "1.61.1",
     "@types/node": "24.10.2",
     "@types/three": "0.185.0",
