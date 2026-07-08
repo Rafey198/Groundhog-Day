@@ -10,6 +10,7 @@ const items = [
   { href: "/runs/run-price-001", label: "Open price repair trace", hint: "Timeline and replay" },
   { href: "/rulebook", label: "Browse rulebook", hint: "Active and quarantined rules" },
   { href: "/benchmarks", label: "View benchmarks", hint: "Compare runtime variants" },
+  { href: "/agent-lab", label: "Open live agent lab", hint: "Stream every agent step" },
   { href: "/demo", label: "Trigger demo repair", hint: "Auditor and replay loop" },
   { href: "/settings", label: "Open settings", hint: "Models, worker mode, safelist" }
 ];

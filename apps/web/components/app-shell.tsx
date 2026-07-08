@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Activity, BookOpen, Gauge, Home, Settings, Sparkles } from "lucide-react";
+import { Activity, Bot, BookOpen, Gauge, Home, Settings, Sparkles } from "lucide-react";
 import { Button } from "@groundhog/ui";
 import { CommandPalette } from "./command-palette";
 
@@ -19,6 +19,7 @@ const nav = [
   { href: "/dashboard", label: "Dashboard", icon: Gauge },
   { href: "/rulebook", label: "Rulebook", icon: BookOpen },
   { href: "/benchmarks", label: "Benchmarks", icon: Activity },
+  { href: "/agent-lab", label: "Agent Lab", icon: Bot },
   { href: "/demo", label: "Demo", icon: Sparkles },
   { href: "/settings", label: "Settings", icon: Settings }
 ];

@@ -62,6 +62,20 @@ npm run benchmark
 npm run worker:replay
 ```
 
+## Live Agent Lab
+
+Open `/agent-lab` to give the system an arbitrary command and watch the governed loop stream live:
+
+1. Orchestrator retrieves scoped memory.
+2. Worker emits JSON step intents and executes.
+3. Validator blocks or accepts success based on post-condition evidence.
+4. Auditor classifies failures and proposes typed rule patches.
+5. Rule Guard checks schema, provenance, risk, duplicates, and conflicts.
+6. Replay validates safe candidates.
+7. Retry resumes from checkpoint until the quality gate passes or the bounded loop stops safely.
+
+Local API keys belong only in ignored files such as `.env` or `apps/web/.env.local`. For Vercel, set `OPENAI_API_KEY` and model variables in Project Settings → Environment Variables.
+
 ## Demo Flow
 
 1. Open `/demo`.
